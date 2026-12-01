@@ -841,8 +841,9 @@
             for (let i = 0; i < src.length; i += 10) {
                 pool.push({ n: `Set: ${Math.floor(i/10) + 1}`, t: src.slice(i, i + 10).join(' '), m: "" });
             }
-        } else if (mode === 'custom') {
-            pool = customs.map((c, i) => ({ n: `Saved-${i+1}`, t: c, m: "" }));
+         } else if (mode === 'custom') {
+            pool = customs.map((c, i) => ({ n: `${i + 1}. ${(c.text || c.title || '').slice(0, 40)}...`, t: c.text, m: ``
+            }));
         }
 
         window.activePool = pool;
