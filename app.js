@@ -90,8 +90,3 @@ window.addEventListener("online", () => {
   }
 });
 
-window.addEventListener("offline", () => {
-  if (pwaBar && !pwaBar.hidden) {
-    pwaStatus.textContent = "অফলাইন মোড চালু (ইনস্টল বাটন সক্রিয়)";
-  }
-});
