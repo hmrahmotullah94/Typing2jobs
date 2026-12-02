@@ -50,7 +50,7 @@ function setOfflineNotice(isOffline) {
     notice.id = "offlineNotice";
     notice.style.cssText =
       "position:fixed;top:12px;left:12px;z-index:1600;padding:8px 12px;border-radius:10px;background:#263238;color:#fff;font-size:12px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none;";
-    notice.textContent = "অফলাইন মোড চালু: টাইপিং ও লোকাল স্কোর কাজ করবে।";
+    notice.textContent = "";
     document.body.appendChild(notice);
   }
   notice.style.display = isOffline ? "block" : "none";
