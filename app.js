@@ -1,3 +1,13 @@
+// ১. সার্ভিস ওয়ার্কার রেজিস্টার
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then((reg) => console.log("SW registered:", reg.scope))
+      .catch((err) => console.log("SW registration failed:", err));
+  });
+}
+
 let deferredInstallPrompt = null;
 
 const pwaBar = document.getElementById("pwaBar");
@@ -11,39 +21,55 @@ function isAppStandalone() {
   );
 }
 
-function showInstallBar(text) {
-  if (isAppStandalone()) {
-    if (pwaBar) pwaBar.hidden = true;
-    return;
-  }
-  if (pwaBar) pwaBar.hidden = false;
-  if (installButton) {
-    installButton.style.display = "";
-    installButton.disabled = false;
-  }
-  if (pwaStatus && text) {
-    pwaStatus.textContent = text;
+function hideInstallBar() {
+  if (pwaBar) {
+    pwaBar.hidden = true;
   }
 }
 
-function hideInstallBar() {
-  if (pwaBar) pwaBar.hidden = true;
+function showInstallBar(messageText) {
+  if (isAppStandalone()) {
+    hideInstallBar();
+    return;
+  }
+  if (pwaBar) {
+    pwaBar.hidden = false;
+  }
+  if (installButton) {
+    installButton.disabled = false;
+  }
+  if (pwaStatus && messageText) {
+    pwaStatus.textContent = messageText;
+  }
+}
+
+function setOfflineNotice(isOffline) {
+  let notice = document.getElementById("offlineNotice");
+  if (!notice) {
+    notice = document.createElement("div");
+    notice.id = "offlineNotice";
+    notice.style.cssText =
+      "position:fixed;top:12px;left:12px;z-index:1600;padding:8px 12px;border-radius:10px;background:#263238;color:#fff;font-size:12px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none;";
+    notice.textContent = "অফলাইন মোড চালু: টাইপিং ও লোকাল স্কোর কাজ করবে।";
+    document.body.appendChild(notice);
+  }
+  notice.style.display = isOffline ? "block" : "none";
 }
 
 // শুরুতে ইনস্টল বার লুকিয়ে রাখা
 hideInstallBar();
-
-// অ্যাপ ইতিমধ্যে ইনস্টল করা থাকলে বার দেখাবেন না
 if (isAppStandalone()) {
   hideInstallBar();
 }
 
+// ২. ব্রাউজার ইনস্টল প্রম্পট ক্যাপচার
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredInstallPrompt = event;
   showInstallBar("অ্যাপটি ডিভাইসে ইনস্টল করার জন্য প্রস্তুত");
 });
 
+// ৩. ইনস্টল বাটন ক্লিক হ্যান্ডলিং
 if (installButton) {
   installButton.addEventListener("click", async () => {
     if (!deferredInstallPrompt) {
@@ -71,6 +97,7 @@ if (installButton) {
   });
 }
 
+// ৪. অ্যাপ ইনস্টল হয়ে গেলে
 window.addEventListener("appinstalled", () => {
   deferredInstallPrompt = null;
   if (pwaStatus) pwaStatus.textContent = "Typing Jobs অ্যাপ সফলভাবে ইনস্টল হয়েছে!";
@@ -80,13 +107,18 @@ window.addEventListener("appinstalled", () => {
   }
 });
 
-// অফলাইন/অনলাইন হলে ইনস্টল বার না লুকিয়ে শুধু স্ট্যাটাস আপডেট করুন (যদি বার দৃশ্যমান থাকে)
+// ৫. অনলাইন ও অফলাইন স্ট্যাটাস (ইনস্টল বারে অফলাইন লেখা ঢোকানো হবে না)
 window.addEventListener("online", () => {
-  if (pwaBar && !pwaBar.hidden && deferredInstallPrompt) {
-    pwaStatus.textContent = "অ্যাপটি ডিভাইসে ইনস্টল করার জন্য প্রস্তুত";
-  }
+  setOfflineNotice(false);
   if (typeof fetchOnlineLeaderboard === "function") {
     fetchOnlineLeaderboard();
   }
 });
 
+window.addEventListener("offline", () => {
+  setOfflineNotice(true);
+});
+
+window.addEventListener("load", () => {
+  setOfflineNotice(!navigator.onLine);
+});
