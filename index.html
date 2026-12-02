@@ -31,7 +31,7 @@
         .sub-branding a { display: inline-grid; place-items: center; color: #1877F2; text-decoration: none; }
         .sub-branding svg { width: 20px; height: 20px; fill: currentColor; }
         .setup-row { display: flex; gap: 10px; margin-bottom: 12px; }
-        select, button, input, textarea { font-family: inherit; font-size: 14; border-radius: 8px; border: 1px solid #ccc; padding: 5px 6px; }
+        select, button, input, textarea { font-family: inherit; font-size: 14px; border-radius: 8px; border: 1px solid #ccc; padding: 5px 6px; }
         button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
         #meaning-display { text-align: center; font-size: 19px; font-weight: bold; color: var(--secondary); margin-bottom: 8px; min-height: 24px; }
         .typing-area { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; width: 100%; }
@@ -40,7 +40,7 @@
         .correct { color: #4caf50; }
         .wrong { color: #fff; background: #ff1744; border-radius: 4px; }
         .current { border-bottom: 3px solid var(--accent); background: rgba(0, 184, 212, 0.3); }
-        textarea#input-area { width: 100%; height: 185px; padding: 12px; border: 3px solid var(--primary); border-radius: 12px; font-size: 19px; line-height: 1.4; outline: none; resize: none; background: var(--card-bg); color: var(--text-main); word-break: break-word; 
+        textarea#input-area { width: 100%; height: 185px; padding: 12px; border: 3px solid var(--primary); border-radius: 12px; font-size: 19px; line-height: 1.4; outline: none; resize: none; background: var(--card-bg); color: var(--text-main); word-break: break-word;
                             padding-bottom: 32px;
         scroll-padding-bottom: 42px;
                             }
@@ -108,7 +108,6 @@
     <div class="modal-body">
         <h2 style="color:var(--accent); margin-top:0;">🏆 লিডারবোর্ড</h2>
         <div class="lb-tab-row">
-            
             <button type="button" id="tab-local" class="lb-tab-btn" onclick="switchLeaderboardTab('local')">📱 লোকাল</button>
             <button type="button" id="tab-online" class="lb-tab-btn active" onclick="switchLeaderboardTab('online')">🌐 অনলাইন</button>
         </div>
@@ -140,7 +139,7 @@
     <button type="button" id="leaderboardBtn" onclick="openLeaderboard()" style="width:100%; background:#1a237e; color:white; font-weight:bold; margin-bottom:14px; cursor:pointer;">
         🏆 লিডারবোর্ড দেখুন
     </button>
-    
+
     <label>ফিজিক্যাল শিট টাইপিং:</label>
     <button type="button" id="paperBtn" onclick="togglePaperMode()" style="width:100%; background:#00897b; color:white; font-weight:bold; margin-bottom:14px; cursor:pointer;">
         শিট দেখে টাইপ: OFF
@@ -150,8 +149,6 @@
     <button type="button" id="bijoyBtn" onclick="toggleBijoyMode()" style="width:100%; background:#2e7d32; color:white; font-weight:bold; margin-bottom:14px; cursor:pointer;">
         বিজয় টাইপিং: ON
     </button>
-
-    
 
     <label for="f-style">ফন্ট স্টাইল:</label>
     <select id="f-style" onchange="updateFStyle(this.value)" style="width:100%; margin-bottom:10px;">
@@ -191,7 +188,6 @@
 <div class="container">
     <div class="branding-container">
         <div class="brand-header-row">
-            
             <h1 class="main-title">Typing⌨️📲Jobs💻</h1>
         </div>
         <div class="sub-branding">DEVELOPED🛠️ BY RAHMOTULLAH, CST-6,RU👉<a href="https://www.facebook.com/rahmotullah.ru.bd" target="_blank" rel="noopener noreferrer" aria-label="ফেসবুক প্রোফাইল"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.25 10.44 22v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.09 0 2.23.2 2.23.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56v1.9h2.78l-.44 2.91h-2.34V22C18.34 21.25 22 17.08 22 12.06Z"/></svg></a></div>
@@ -204,7 +200,7 @@
     <div id="meaning-display"></div>
     <div class="typing-area">
         <div id="display-text">লোড হচ্ছে...</div>
-        <textarea id="input-area" placeholder="Type👇here...(মোবাইলে বিজয় বাংলা টাইপের জন্য মোবাইলের ডিফল্ট/গুগল কী-বোর্ডে English সিলেক্ট করে রাখুন, *শিট/পেপার টাইপিং শেষে Word count দেখতে হলে Ctrl+c চাপুন)" autocomplete="off" spellcheck="false"></textarea>
+        <textarea id="input-area" placeholder="Type👇here...(মোবাইলে বিজয় বাংলা টাইপের জন্য মোবাইলের ডিফল্ট/গুগল কী-বোর্ডে English সিলেক্ট করে রাখুন, *শিট/পেপার টাইপিং শেষে Word count দেখতে হলে Ctrl+c চাপুন)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text"></textarea>
     </div>
     <div class="stats">
         <div class="stat-box">🕰️সময়<span id="st-time">০</span></div>
@@ -433,7 +429,8 @@
         "ড্রোন প্রযুক্তির সাহায্যে কৃষিজমি পর্যবেক্ষণ থেকে শুরু করে জরুরি ত্রাণ সামগ্রী পৌঁছানো পর্যন্ত নানা কঠিন কাজ দ্রুত ও দক্ষতার সঙ্গে করা যাচ্ছে।",
         "সংবাদমাধ্যমের বস্তুনিষ্ঠতা বজায় রাখা একটি সুস্থ সমাজের জন্য অত্যন্ত জরুরি। নিরপেক্ষ সংবাদ মানুষকে সত্য ও সঠিক সিদ্ধান্ত নিতে সাহায্য করে।",
         "ভার্চুয়াল রিয়ালিটি ও অগমেন্টেড রিয়ালিটি শিক্ষা ও বিনোদন জগতে এক অভূতপূর্ব পরিবর্তন এনেছে। এর ব্যবহারে বাস্তব অভিজ্ঞতা পাওয়া সম্ভব হচ্ছে।",
-        "বিশ্বশান্তি ও স্থিতিশীলতা বজায় রাখতে আন্তর্জাতিক সহযোগিতা অত্যন্ত প্রয়োজন। সংকটময় মুহূর্তে পারস্পরিক ঐক্য মানবজাতির কল্যাণের পথ দেখায়।"  ]));
+        "বিশ্বশান্তি ও স্থিতিশীলতা বজায় রাখতে আন্তর্জাতিক সহযোগিতা অত্যন্ত প্রয়োজন। সংকটময় মুহূর্তে পারস্পরিক ঐক্য মানবজাতির কল্যাণের পথ দেখায়।"
+    ]));
 
     const enP = Array.from(new Set([
         "He is an L.L.B.", "Iron is a useful metal.", "The rich are not always happy.", "He is a university student.",
@@ -571,7 +568,7 @@
         "Objective journalism plays a vital role in democratic societies by informing citizens with accurate and unbiased facts.",
         "Virtual reality technologies offer immersive learning environments, transforming educational and professional training models.",
         "International cooperation and diplomatic dialogue are crucial for preserving global peace and addressing shared challenges."
-   ]));
+    ]));
 
     let customs = JSON.parse(localStorage.getItem('rah_v11_cust')) || [];
     let localLeaderboard = JSON.parse(localStorage.getItem('rah_v11_lb')) || [];
@@ -591,8 +588,36 @@
         'Q': 'ং', 'W': 'য়', 'E': 'ঢ', 'R': 'ফ', 'T': 'ঠ', 'Y': 'ছ', 'U': 'ঝ', 'I': 'ঞ', 'O': 'ঘ', 'P': 'ঢ়', '|': 'ঃ',
         'A': 'র্', 'S': 'ূ', 'D': 'ী', 'F': 'অ', 'G': '।', 'H': 'ভ', 'J': 'খ', 'K': 'থ', 'L': 'ধ',
         'Z': '্য', 'X': 'ৗ', 'C': 'ৈ', 'V': 'ল', 'B': 'ণ', 'N': 'ষ', 'M': 'শ',
-        '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯', '0': '০', '&': 'ঁ'
+        '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯', '0': '০', '&': 'ঁ',
+        ' ': ' '
     };
+
+    const codeToKeyMap = {
+        'KeyA': 'a', 'KeyB': 'b', 'KeyC': 'c', 'KeyD': 'd', 'KeyE': 'e', 'KeyF': 'f',
+        'KeyG': 'g', 'KeyH': 'h', 'KeyI': 'i', 'KeyJ': 'j', 'KeyK': 'k', 'KeyL': 'l',
+        'KeyM': 'm', 'KeyN': 'n', 'KeyO': 'o', 'KeyP': 'p', 'KeyQ': 'q', 'KeyR': 'r',
+        'KeyS': 's', 'KeyT': 't', 'KeyU': 'u', 'KeyV': 'v', 'KeyW': 'w', 'KeyX': 'x',
+        'KeyY': 'y', 'KeyZ': 'z',
+        'Digit0': '0', 'Digit1': '1', 'Digit2': '2', 'Digit3': '3', 'Digit4': '4',
+        'Digit5': '5', 'Digit6': '6', 'Digit7': '7', 'Digit8': '8', 'Digit9': '9',
+        'Backslash': '\\', 'Space': ' '
+    };
+
+    function resolveBijoyKey(e) {
+        if (e.key && e.key.length === 1 && bijoyMap.hasOwnProperty(e.key)) {
+            return e.key;
+        }
+        if (e.code && codeToKeyMap.hasOwnProperty(e.code)) {
+            const base = codeToKeyMap[e.code];
+            if (e.shiftKey) {
+                if (e.code === 'Backslash') return '|';
+                if (e.code === 'Digit7') return '&';
+                if (/^[a-z]$/.test(base)) return base.toUpperCase();
+            }
+            return base;
+        }
+        return null;
+    }
 
     function savePlayerName(v) {
         playerName = (v || "").trim() || "Guest";
@@ -841,7 +866,7 @@
             for (let i = 0; i < src.length; i += 10) {
                 pool.push({ n: `Set: ${Math.floor(i/10) + 1}`, t: src.slice(i, i + 10).join(' '), m: "" });
             }
-         } else if (mode === 'custom') {
+        } else if (mode === 'custom') {
             pool = customs.map((c, i) => ({ n: `${i + 1}. ${(c.text || c || '').slice(0, 40)}...`, t: c.text || c, m: ``
             }));
         }
@@ -887,7 +912,142 @@
     let isPaperMode = false;
     let testMode = false;
     let wrongCount = 0;
+    let isTransformingBijoy = false;
 
+    function applyBanglaValue(el, nextVal, caretPos) {
+        el.value = nextVal.normalize('NFC');
+        const safePos = Math.max(0, Math.min(el.value.length, caretPos));
+        try {
+            el.setSelectionRange(safePos, safePos);
+        } catch (_) {}
+    }
+
+    function applyBijoyKeyLogic(el, rawChar) {
+        if (!bijoyMap.hasOwnProperty(rawChar)) return false;
+
+        const pos = typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length;
+        const before = el.value.slice(0, pos);
+        const after = el.value.slice(pos);
+        let mapped = bijoyMap[rawChar];
+        let nextBefore = before;
+
+        if (rawChar === ' ') {
+            state.pendingKar = "";
+            state.gPressed = false;
+            nextBefore = before + ' ';
+            applyBanglaValue(el, nextBefore + after, nextBefore.length);
+            return true;
+        }
+
+        if (rawChar === 'g') {
+            state.gPressed = true;
+            return true;
+        }
+
+        if (state.gPressed) {
+            let sworoborno = "";
+            if (rawChar === 'd') sworoborno = 'ই';
+            else if (rawChar === 'D') sworoborno = 'ঈ';
+            else if (rawChar === 's') sworoborno = 'উ';
+            else if (rawChar === 'S') sworoborno = 'ঊ';
+            else if (rawChar === 'a') sworoborno = 'ঋ';
+            else if (rawChar === 'c') sworoborno = 'এ';
+            else if (rawChar === 'C') sworoborno = 'ঐ';
+            else if (rawChar === 'x') sworoborno = 'ও';
+            else if (rawChar === 'X') sworoborno = 'ঔ';
+            else if (rawChar === 'f') sworoborno = 'আ';
+
+            state.gPressed = false;
+            if (sworoborno !== "") {
+                state.pendingKar = "";
+                nextBefore = before + sworoborno;
+                applyBanglaValue(el, nextBefore + after, nextBefore.length);
+                return true;
+            } else {
+                mapped = '্' + mapped;
+            }
+        }
+
+        if (['ে', 'ি', 'ৈ'].includes(mapped) && state.pendingKar === "") {
+            state.pendingKar = mapped;
+            return true;
+        }
+
+        if (rawChar === 'A') {
+            if (before.length > 0) {
+                const lastChar = before.slice(-1);
+                const restText = before.slice(0, -1);
+                if (['ে', 'ি', 'ৈ', 'ৗ', 'ো', 'ৌ', 'া', 'ী', 'ূ', 'ু', 'ৃ'].includes(lastChar) && restText.length > 0) {
+                    const targetChar = restText.slice(-1);
+                    nextBefore = restText.slice(0, -1) + "র্" + targetChar + lastChar;
+                } else {
+                    nextBefore = restText + "র্" + lastChar;
+                }
+                applyBanglaValue(el, nextBefore + after, nextBefore.length);
+            }
+            return true;
+        }
+
+        if (state.pendingKar !== "") {
+            nextBefore = before + mapped + state.pendingKar;
+            state.pendingKar = "";
+            applyBanglaValue(el, nextBefore + after, nextBefore.length);
+            return true;
+        }
+
+        if (mapped.startsWith('্')) {
+            const lastChar = before.slice(-1);
+            if (['ে', 'ি', 'ৈ', 'ৗ', 'ো', 'ৌ'].includes(lastChar)) {
+                nextBefore = before.slice(0, -1) + mapped + lastChar;
+            } else {
+                nextBefore = before + mapped;
+            }
+            applyBanglaValue(el, nextBefore + after, nextBefore.length);
+            return true;
+        }
+
+        const lastChar = before.slice(-1);
+        if (lastChar === 'ে' && mapped === 'া') {
+            nextBefore = before.slice(0, -1) + 'ো';
+        } else if (lastChar === 'ে' && mapped === 'ৗ') {
+            nextBefore = before.slice(0, -1) + 'ৌ';
+        } else {
+            nextBefore = before + mapped;
+        }
+
+        applyBanglaValue(el, nextBefore + after, nextBefore.length);
+        return true;
+    }
+
+    function processBijoyFromInput(el) {
+        if (isTransformingBijoy) return;
+        const currentLang = document.getElementById('lang').value;
+        if (currentLang !== 'bn' || !isBijoyActive) return;
+
+        const val = el.value;
+        if (!val) return;
+
+        const pos = typeof el.selectionStart === 'number' ? el.selectionStart : val.length;
+        if (pos <= 0) return;
+
+        const rawChar = val.charAt(pos - 1);
+        if (!bijoyMap.hasOwnProperty(rawChar)) return;
+
+        isTransformingBijoy = true;
+        try {
+            const beforeInserted = val.slice(0, pos - 1);
+            const afterInserted = val.slice(pos);
+            el.value = beforeInserted + afterInserted;
+            try { el.setSelectionRange(beforeInserted.length, beforeInserted.length); } catch (_) {}
+            applyBijoyKeyLogic(el, rawChar);
+        } finally {
+            isTransformingBijoy = false;
+        }
+    }
+
+    // ==========================================
+    // Hardware & Virtual Keyboard Bijoy Keydown Logic
+    // ==========================================
     input.addEventListener('keydown', function(e) {
         if (e.altKey && (e.key === 'c' || e.key === 'C' || e.code === 'KeyC' || e.key === 'ছ')) {
             e.preventDefault();
@@ -897,7 +1057,7 @@
             return;
         }
 
-        if (e.key === 'Enter') {
+        if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') {
             if (isPaperMode) {
                 return;
             }
@@ -911,122 +1071,37 @@
         if (currentLang === 'en') return;
 
         if (currentLang === 'bn' && isBijoyActive) {
-            if (e.ctrlKey || e.altKey || e.metaKey || e.key.length > 1) return;
+            if (e.ctrlKey || e.altKey || e.metaKey) return;
 
-            if (e.key === 'Backspace') {
+            if (e.key === 'Backspace' || e.code === 'Backspace') {
                 state.pendingKar = "";
                 state.gPressed = false;
                 return;
             }
 
-            if (bijoyMap.hasOwnProperty(e.key)) {
+            if (e.keyCode === 229 || e.key === 'Unidentified') {
+                return;
+            }
+
+            const mappedKey = resolveBijoyKey(e);
+            if (mappedKey !== null && bijoyMap.hasOwnProperty(mappedKey)) {
                 e.preventDefault();
-                let char = bijoyMap[e.key];
-                let start = this.selectionStart;
-                let end = this.selectionEnd;
-                let val = this.value;
-
-                if (e.key === ' ') {
-                    state.pendingKar = "";
-                    state.gPressed = false;
-                    this.value = val.substring(0, start) + ' ' + val.substring(end);
-                    this.selectionStart = this.selectionEnd = start + 1;
-                    this.dispatchEvent(new Event('input'));
-                    return;
-                }
-
-                if (e.key === 'g') {
-                    state.gPressed = true;
-                    return;
-                }
-
-                if (state.gPressed) {
-                    let sworoborno = "";
-                    if (e.key === 'd') sworoborno = 'ই';
-                    else if (e.key === 'D') sworoborno = 'ঈ';
-                    else if (e.key === 's') sworoborno = 'উ';
-                    else if (e.key === 'S') sworoborno = 'ঊ';
-                    else if (e.key === 'a') sworoborno = 'ঋ';
-                    else if (e.key === 'c') sworoborno = 'এ';
-                    else if (e.key === 'C') sworoborno = 'ঐ';
-                    else if (e.key === 'x') sworoborno = 'ও';
-                    else if (e.key === 'X') sworoborno = 'ঔ';
-                    else if (e.key === 'f') sworoborno = 'আ';
-
-                    if (sworoborno !== "") {
-                        state.pendingKar = "";
-                        state.gPressed = false;
-                        this.value = val.substring(0, start) + sworoborno + val.substring(end);
-                        this.selectionStart = this.selectionEnd = start + sworoborno.length;
-                        this.dispatchEvent(new Event('input'));
-                        return;
-                    } else {
-                        char = '্' + char;
-                        state.gPressed = false;
+                e.stopPropagation();
+                isTransformingBijoy = true;
+                try {
+                    if (applyBijoyKeyLogic(this, mappedKey)) {
+                        this.dispatchEvent(new Event('input', { bubbles: true }));
                     }
+                } finally {
+                    isTransformingBijoy = false;
                 }
-
-                if (['ে', 'ি', 'ৈ'].includes(char) && state.pendingKar === "") {
-                    state.pendingKar = char;
-                    return;
-                }
-
-                if (e.key === 'A') {
-                    if (start > 0) {
-                        let textBefore = val.substring(0, start);
-                        let lastChar = textBefore.slice(-1);
-                        let restText = textBefore.slice(0, -1);
-                        let finalBefore = "";
-
-                        if (['ে', 'ি', 'ৈ', 'ৗ', 'ো', 'ৌ', 'া', 'ী', 'ূ', 'ু', 'ৃ'].includes(lastChar)) {
-                            let targetChar = restText.slice(-1);
-                            finalBefore = restText.slice(0, -1) + "র্" + targetChar + lastChar;
-                        } else {
-                            finalBefore = restText + "র্" + lastChar;
-                        }
-
-                        this.value = finalBefore + val.substring(end);
-                        this.selectionStart = this.selectionEnd = finalBefore.length;
-                    }
-                } else if (state.pendingKar !== "") {
-                    let combined = char + state.pendingKar;
-                    this.value = val.substring(0, start) + combined + val.substring(end);
-                    this.selectionStart = this.selectionEnd = start + combined.length;
-                    state.pendingKar = "";
-                } else if (char.startsWith('্')) {
-                    let textBefore = val.substring(0, start);
-                    let lastChar = textBefore.slice(-1);
-
-                    if (['ে', 'ি', 'ৈ', 'ৗ', 'ো', 'ৌ'].includes(lastChar)) {
-                        let newBefore = textBefore.slice(0, -1) + char + lastChar;
-                        this.value = newBefore + val.substring(end);
-                        this.selectionStart = this.selectionEnd = newBefore.length;
-                    } else {
-                        this.value = val.substring(0, start) + char + val.substring(end);
-                        this.selectionStart = this.selectionEnd = start + char.length;
-                    }
-                } else {
-                    let textBefore = val.substring(0, start);
-                    let lastChar = textBefore.slice(-1);
-
-                    if (lastChar === 'ে' && char === 'া') {
-                        this.value = textBefore.slice(0, -1) + 'ো' + val.substring(end);
-                        this.selectionStart = this.selectionEnd = start;
-                    } else if (lastChar === 'ে' && char === 'ৗ') {
-                        this.value = textBefore.slice(0, -1) + 'ৌ' + val.substring(end);
-                        this.selectionStart = this.selectionEnd = start;
-                    } else {
-                        this.value = val.substring(0, start) + char + val.substring(end);
-                        this.selectionStart = this.selectionEnd = start + char.length;
-                    }
-                }
-
-                this.dispatchEvent(new Event('input'));
             }
         }
     });
 
     input.addEventListener('input', function() {
+        processBijoyFromInput(this);
+
         if (!active && input.value.length > 0 && !done) {
             active = true;
             timer = setInterval(() => {
@@ -1089,16 +1164,14 @@
             }
         }
 
-                if (typed.length > 0) {
+        if (typed.length > 0) {
             if (!isPaperMode) {
                 document.getElementById('st-acc').innerText = Math.round((correct / typed.length) * 100) + "%";
             } else {
                 document.getElementById('st-acc').innerText = "∞";
             }
-            // শিট মোড চালু থাকলেও ওয়ার্ড কাউন্টার সবসময় চালু থাকবে
             document.getElementById('st-wrong').innerText = Math.floor(typedRaw.length / 5);
         }
-
 
         const isLastCharComplete = (typed.length > chars.length) ||
                                    (typed[typed.length - 1] === chars[chars.length - 1]);
@@ -1198,26 +1271,25 @@
     }
 
     function renderC() {
-    const listEl = document.getElementById('c-list');
-    if (!listEl) return;
-    if (!Array.isArray(customs)) customs = [];
+        const listEl = document.getElementById('c-list');
+        if (!listEl) return;
+        if (!Array.isArray(customs)) customs = [];
 
-    listEl.innerHTML = customs
-        .map((item, i) => {
-            const text = typeof item === 'string'
-                ? item
-                : (item && typeof item.text === 'string' ? item.text : String(item ?? ''));
-            const safeText = text
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-            const preview = safeText.slice(0, 20);
-            return `<div style="font-size:11px; background:rgba(0,0,0,0.05); padding:6px; margin-top:5px; border-radius:4px; display:flex; justify-content:space-between;"><span>${preview}...</span><b style="color:red; cursor:pointer;" onclick="delC(${i})">মুছুন</b></div>`;
-        })
-        .join('');
-}
-
+        listEl.innerHTML = customs
+            .map((item, i) => {
+                const text = typeof item === 'string'
+                    ? item
+                    : (item && typeof item.text === 'string' ? item.text : String(item ?? ''));
+                const safeText = text
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+                const preview = safeText.slice(0, 20);
+                return `<div style="font-size:11px; background:rgba(0,0,0,0.05); padding:6px; margin-top:5px; border-radius:4px; display:flex; justify-content:space-between;"><span>${preview}...</span><b style="color:red; cursor:pointer;" onclick="delC(${i})">মুছুন</b></div>`;
+            })
+            .join('');
+    }
 
     function delC(i) {
         customs.splice(i, 1);
