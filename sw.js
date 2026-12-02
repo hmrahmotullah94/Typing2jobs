@@ -11,19 +11,15 @@ const STATIC_ASSETS = [
   "./apple-touch-icon.png"
 ];
 
-// ১. ইনস্টল পর্বে প্রয়োজনীয় ফাইল ক্যাশ করা
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return Promise.allSettled(
-        STATIC_ASSETS.map((asset) => cache.add(asset))
-      );
-    })
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(STATIC_ASSETS.map((asset) => cache.add(asset)))
+    )
   );
   self.skipWaiting();
 });
 
-// ২. অ্যাক্টিভেট পর্বে পুরোনো ক্যাশ মুছে ফেলা
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -37,7 +33,6 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// ৩. ফেচ রিকোয়েস্ট হ্যান্ডলিং
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
