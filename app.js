@@ -43,19 +43,6 @@ function showInstallBar(messageText) {
   }
 }
 
-function setOfflineNotice(isOffline) {
-  let notice = document.getElementById("offlineNotice");
-  if (!notice) {
-    notice = document.createElement("div");
-    notice.id = "offlineNotice";
-    notice.style.cssText =
-      "position:fixed;top:12px;left:12px;z-index:1600;padding:8px 12px;border-radius:10px;background:#263238;color:#fff;font-size:12px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none;";
-    notice.textContent = "";
-    document.body.appendChild(notice);
-  }
-  notice.style.display = isOffline ? "block" : "none";
-}
-
 // শুরুতে ইনস্টল বার লুকিয়ে রাখা
 hideInstallBar();
 if (isAppStandalone()) {
@@ -107,18 +94,9 @@ window.addEventListener("appinstalled", () => {
   }
 });
 
-// ৫. অনলাইন ও অফলাইন স্ট্যাটাস (ইনস্টল বারে অফলাইন লেখা ঢোকানো হবে না)
+// ৫. অনলাইনে ফিরলে লিডারবোর্ড আপডেট (অফলাইনে কোনো নোটিশ দেখানো হবে না)
 window.addEventListener("online", () => {
-  setOfflineNotice(false);
   if (typeof fetchOnlineLeaderboard === "function") {
     fetchOnlineLeaderboard();
   }
-});
-
-window.addEventListener("offline", () => {
-  setOfflineNotice(true);
-});
-
-window.addEventListener("load", () => {
-  setOfflineNotice(!navigator.onLine);
 });
